@@ -1,0 +1,429 @@
+{
+  "schema_version": "2.0",
+  "project": "UE5 Parkour Traversal",
+  "target_ue_version": "5.4+",
+  "default_profile": "PROFILE_DEFAULT",
+  "audience_zones": {
+    "ai": [
+      "ai/"
+    ],
+    "human": [
+      "README.md",
+      "human/"
+    ]
+  },
+  "quick_load_paths": {
+    "protocol": "ai/00_execution_protocol.md",
+    "contracts": "ai/contracts.json",
+    "assets": "ai/assets.json",
+    "full_spec": "ai/FULL_SPEC.md"
+  },
+  "profiles": {
+    "PROFILE_DEFAULT": {
+      "character": "Manny",
+      "optional": false,
+      "bindings": {
+        "CHAR_NAME": "Manny",
+        "CHAR_ROOT": "/Game/Characters/Mannequins",
+        "SKEL_MESH": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+        "SKELETON": "/Game/Characters/Mannequins/Meshes/SK_Mannequin",
+        "ABP_ASSET": "/Game/TraversalSystem/AnimationBlueprints/ABP_Manny_TraversalSystem",
+        "LOCOMOTION_ANIM_ROOT": "/Game/Characters/Mannequins/Animations",
+        "ANIM_ROOT": "/Game/TraversalSystem/Animations/RetargetedAnimations",
+        "RETARGET_SOURCE_SKELETON": "/Game/TraversalSystem/Animations/MixamoRetarget/YBot_Skeleton",
+        "MONTAGE_ROOT": "/Game/TraversalSystem/Animations/Montages",
+        "TEMPLATE_FOOT_CONTROL_RIG": "Read the existing Control Rig Class on the duplicated template ABP_Manny",
+        "BONE_ROOT": "root",
+        "BONE_PELVIS": "pelvis",
+        "BONE_HEAD": "head",
+        "BONE_UPPER_BODY": "spine_01",
+        "BONE_IK_FOOT_ROOT": "ik_foot_root",
+        "BONE_IK_HAND_ROOT": "ik_hand_root",
+        "BONE_IK_HAND_GUN": "ik_hand_gun",
+        "BONE_WEAPON_R": "ik_hand_gun (alias of BONE_IK_HAND_GUN)",
+        "BONE_WEAPON_L": "unobserved",
+        "IK_REFERENCE_MODE": "baked",
+        "HAND_JOINT_TARGET_R": [
+          -248.0,
+          97.0,
+          41.7
+        ],
+        "HAND_JOINT_TARGET_L": [
+          115.0,
+          95.3,
+          154.5
+        ],
+        "CLIMB_KNEE_TARGET_R": [
+          -32.3,
+          23.8,
+          112.0
+        ],
+        "CLIMB_KNEE_TARGET_L": [
+          38.6,
+          44.7,
+          118.1
+        ],
+        "BONE_HAND_L": "hand_l",
+        "BONE_HAND_R": "hand_r",
+        "BONE_FOOT_L": "foot_l",
+        "BONE_FOOT_R": "foot_r",
+        "BONE_CLAVICLE_L": "clavicle_l",
+        "BONE_CLAVICLE_R": "clavicle_r",
+        "BONE_THIGH_L": "thigh_l",
+        "BONE_THIGH_R": "thigh_r",
+        "BONE_IK_HAND_L": "ik_hand_l",
+        "BONE_IK_HAND_R": "ik_hand_r",
+        "BONE_IK_FOOT_L": "ik_foot_l",
+        "BONE_IK_FOOT_R": "ik_foot_r"
+      }
+    },
+    "PROFILE_LYRA": {
+      "character": "Character_Default",
+      "optional": true,
+      "bindings": {
+        "CHAR_NAME": "Character_Default",
+        "CHAR_ROOT": "/Game/Characters",
+        "SKEL_MESH": "unobserved",
+        "SKELETON": "/Game/Characters/Heroes/Mannequin/Meshes/SK_Mannequin",
+        "ABP_ASSET": "/Game/Characters/Heroes/Mannequin/Animations/ABP_Mannequin_Base",
+        "LOCOMOTION_ANIM_ROOT": "unobserved",
+        "ANIM_ROOT": "/Game/TraversalSystem/Animations/RetargetedAnimations",
+        "RETARGET_SOURCE_SKELETON": "/Game/TraversalSystem/Animations/MixamoRetarget/YBot_Skeleton",
+        "MONTAGE_ROOT": "/Game/TraversalSystem/Animations/Montages",
+        "TEMPLATE_FOOT_CONTROL_RIG": "Read the existing procedural fixup on the active Lyra AnimBP",
+        "BONE_ROOT": "root",
+        "BONE_PELVIS": "pelvis",
+        "BONE_HEAD": "head",
+        "BONE_UPPER_BODY": "spine_01",
+        "BONE_IK_FOOT_ROOT": "ik_foot_root",
+        "BONE_IK_HAND_ROOT": "ik_hand_root",
+        "BONE_IK_HAND_GUN": "ik_hand_gun",
+        "BONE_WEAPON_R": "ik_hand_gun (alias of BONE_IK_HAND_GUN)",
+        "BONE_WEAPON_L": "unobserved",
+        "IK_REFERENCE_MODE": "baked",
+        "HAND_JOINT_TARGET_R": [
+          -248.0,
+          97.0,
+          41.7
+        ],
+        "HAND_JOINT_TARGET_L": [
+          115.0,
+          95.3,
+          154.5
+        ],
+        "CLIMB_KNEE_TARGET_R": [
+          -32.3,
+          23.8,
+          112.0
+        ],
+        "CLIMB_KNEE_TARGET_L": [
+          38.6,
+          44.7,
+          118.1
+        ],
+        "BONE_HAND_L": "hand_l",
+        "BONE_HAND_R": "hand_r",
+        "BONE_FOOT_L": "foot_l",
+        "BONE_FOOT_R": "foot_r",
+        "BONE_CLAVICLE_L": "clavicle_l",
+        "BONE_CLAVICLE_R": "clavicle_r",
+        "BONE_THIGH_L": "thigh_l",
+        "BONE_THIGH_R": "thigh_r",
+        "BONE_IK_HAND_L": "ik_hand_l",
+        "BONE_IK_HAND_R": "ik_hand_r",
+        "BONE_IK_FOOT_L": "ik_foot_l",
+        "BONE_IK_FOOT_R": "ik_foot_r"
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "CORE01",
+      "title": "Bind the template profile and register tags",
+      "path": "ai/core/CORE01_project_profile_and_tags.md",
+      "required": true,
+      "depends_on": [],
+      "source_episodes": [
+        34,
+        35,
+        36,
+        100
+      ],
+      "provides_summary": "Manny target mesh and skeleton, TraversalComponent shell, MotionWarping host component, DT_GameplayTags_TraversalSystem and the four base I_Traversal_ABP message receivers."
+    },
+    {
+      "id": "CORE02",
+      "title": "Initialize references and own traversal state",
+      "path": "ai/core/CORE02_component_state_and_helpers.md",
+      "required": true,
+      "depends_on": [
+        "CORE01"
+      ],
+      "source_episodes": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        37,
+        38,
+        39,
+        40,
+        58
+      ],
+      "provides_summary": "InitializeReferences, TraversalStateSettings, SetTraversalState, SetClimbStyle, SetClimbDirection, ClimbStyleValues, DecideClimbStyle, six vector moves, AddRotator, ReverseNormal and DrawDebug."
+    },
+    {
+      "id": "CORE03",
+      "title": "Detect walls and measure ledges",
+      "path": "ai/core/CORE03_wall_detection_and_grid_scan.md",
+      "required": true,
+      "depends_on": [
+        "CORE01",
+        "CORE02"
+      ],
+      "source_episodes": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        90
+      ],
+      "provides_summary": "DetectWall, GridScanForHitResults, MeasureWall, ValidateIsInLand, ResetTraversalResults, TraversalStateValues, GetCharacterHandHeight and component-owned scan state."
+    },
+    {
+      "id": "CORE04",
+      "title": "Prepare animations and dispatch montage actions",
+      "path": "ai/core/CORE04_anim_prep_montages_and_data_assets.md",
+      "required": true,
+      "depends_on": [
+        "CORE01",
+        "CORE02",
+        "CORE03"
+      ],
+      "source_episodes": [
+        20,
+        22,
+        24,
+        25,
+        29,
+        53,
+        54,
+        55,
+        56,
+        57,
+        80,
+        81,
+        82,
+        85,
+        86,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        102
+      ],
+      "provides_summary": "21 prepared traversal sequences, 17 montage/action-data pairs, TraversalActionData, AN_AdjustIK shell, SetTraversalAction, FindWarpLocation and PlayTraversalMontage with four warp target names."
+    },
+    {
+      "id": "CORE05",
+      "title": "Build climb poses and anchored movement",
+      "path": "ai/core/CORE05_climb_state_and_movement.md",
+      "required": true,
+      "depends_on": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04"
+      ],
+      "source_episodes": [
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        79,
+        87,
+        90
+      ],
+      "provides_summary": "Climb and Main States integration, Control Rig gate, ClimbMovement, AddMovementInput, StopClimbMovement, ResetMovement, DropFromClimb, SetDropTime and movement interface."
+    },
+    {
+      "id": "CORE06",
+      "title": "Solve side-specific climb contacts",
+      "path": "ai/core/CORE06_climb_hand_and_leg_ik.md",
+      "required": true,
+      "depends_on": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04",
+        "CORE05"
+      ],
+      "source_episodes": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        90,
+        102,
+        103
+      ],
+      "provides_summary": "Climb_IK arm and leg layer, six IK setters, hand and leg contact functions, AN_AdjustIK side callback, ClimbMovementIK and the profile-selectable CopyToIKBones layer."
+    },
+    {
+      "id": "CORE07",
+      "title": "Select and trigger final traversal actions",
+      "path": "ai/core/CORE07_hop_mantle_and_vault.md",
+      "required": true,
+      "depends_on": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04",
+        "CORE05",
+        "CORE06"
+      ],
+      "source_episodes": [
+        41,
+        42,
+        48,
+        52,
+        58,
+        73,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        89,
+        90,
+        91,
+        96,
+        98,
+        100,
+        101
+      ],
+      "provides_summary": "TriggerTraversalAction, DecideTraversalType, DecideClimbOrHop, ValidateAirHang, ValidateClimbSurface, ValidateMantleSurface, ValidateVaultSurface, direction/hop helpers, and the final TickGraph."
+    },
+    {
+      "id": "CORE08",
+      "title": "Compose with the host and verify in PIE",
+      "path": "ai/core/CORE08_composability_and_pie_verification.md",
+      "required": true,
+      "depends_on": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE07"
+      ],
+      "source_episodes": [
+        34,
+        37,
+        42,
+        52,
+        59,
+        61,
+        68,
+        73,
+        78,
+        79,
+        87,
+        90,
+        91,
+        100,
+        101,
+        102,
+        103
+      ],
+      "provides_summary": "Default playable input mounting, external host binding sequence, arbitration handoff, and integrated edit/readback and PIE acceptance."
+    },
+    {
+      "id": "OPT01",
+      "title": "Mount traversal on the Lyra Shooter pawn",
+      "path": "ai/optional/OPT01_lyra_integration.md",
+      "required": false,
+      "depends_on": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04",
+        "CORE06",
+        "CORE05",
+        "CORE07",
+        "CORE08"
+      ],
+      "source_episodes": [
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "provides_summary": "`PROFILE_LYRA` binding the Shooter pawn, driving mesh, skeleton, AnimBP, semantic bones and inherited traversal slot. `Character_Default` adapter for reference initialization, movement, jump and detach. `ABP_Mannequin_Base` receiver for ten `I_Traversal_ABP` methods, local `Climb_IK`, climb state routing and `FinalCache` output selection. Lyra state-driven yaw, ground probe adjustment and camera. `TraversalComponent` owns traversal state, capsule collision and movement mode. Lyra owns equipment, ability activation and the resulting movement-mode tags. Manual and ReadyToClimb activation of `GA_DropWeapon`. The automatic event runs before switching to Flying. Shooter relationship mapping gates other activation while Flying."
+    }
+  ],
+  "execution_presets": {
+    "core_default": [
+      "CORE01",
+      "CORE02",
+      "CORE03",
+      "CORE04",
+      "CORE05",
+      "CORE06",
+      "CORE07",
+      "CORE08"
+    ],
+    "full_with_lyra": [
+      "CORE01",
+      "CORE02",
+      "CORE03",
+      "CORE04",
+      "CORE05",
+      "CORE06",
+      "CORE07",
+      "CORE08",
+      "OPT01"
+    ]
+  }
+}

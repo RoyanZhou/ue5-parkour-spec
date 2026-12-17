@@ -1,0 +1,739 @@
+{
+  "schema_version": "2.0",
+  "system_id": "ue5_parkour_traversal",
+  "system_role": "traversal_addon",
+  "composition_mode": "component_plus_montage_slot",
+  "interfaces": {
+    "components": [
+      {
+        "id": "cmp.traversal",
+        "class": "TraversalComponent",
+        "role_alias": "AC_Traversal",
+        "owner_module": "CORE02",
+        "asset": "/Game/TraversalSystem/Components/TraversalComponent",
+        "attach_to": "ACharacter",
+        "required_owner_components": [
+          "CapsuleComponent",
+          "CharacterMovementComponent",
+          "SkeletalMeshComponent",
+          "MotionWarpingComponent",
+          "CameraComponent"
+        ],
+        "owns": [
+          "TraversalState",
+          "TraversalAction",
+          "ClimbStyle",
+          "ClimbDirection",
+          "hit and measurement snapshots",
+          "climb input axes and drop lock"
+        ],
+        "initialization_hook": "HOOK:InitializeTraversal"
+      }
+    ],
+    "blueprint_or_cpp_interfaces": [
+      {
+        "id": "bpi.traversal_state",
+        "name": "I_Traversal_ABP",
+        "owner_module": "CORE01",
+        "asset": "/Game/TraversalSystem/Interfaces/I_Traversal_ABP",
+        "methods": [
+          {
+            "name": "SetTraversalState",
+            "inputs": [
+              {
+                "name": "NewTraversalState",
+                "type": "Gameplay Tag"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE01"
+          },
+          {
+            "name": "SetTraversalAction",
+            "inputs": [
+              {
+                "name": "NewTraversalAction",
+                "type": "Gameplay Tag"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE01"
+          },
+          {
+            "name": "SetClimbStyle",
+            "inputs": [
+              {
+                "name": "NewClimbStyle",
+                "type": "Gameplay Tag"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE01"
+          },
+          {
+            "name": "SetClimbDirection",
+            "inputs": [
+              {
+                "name": "NewClimbDirection",
+                "type": "Gameplay Tag"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE01"
+          },
+          {
+            "name": "SetLeftHandClimbLocation",
+            "inputs": [
+              {
+                "name": "NewLeftHandClimbLocation",
+                "type": "Vector"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE06"
+          },
+          {
+            "name": "SetRightHandClimbLocation",
+            "inputs": [
+              {
+                "name": "NewRightHandClimbLocation",
+                "type": "Vector"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE06"
+          },
+          {
+            "name": "SetLeftHandClimbRotation",
+            "inputs": [
+              {
+                "name": "NewLeftHandClimbRotation",
+                "type": "Rotator"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE06"
+          },
+          {
+            "name": "SetRightHandClimbRotation",
+            "inputs": [
+              {
+                "name": "NewRightHandClimbRotation",
+                "type": "Rotator"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ReturnValue",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE06"
+          },
+          {
+            "name": "SetLeftFootLocation",
+            "inputs": [
+              {
+                "name": "NewLeftFootLocation",
+                "type": "Vector"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "Return",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE06"
+          },
+          {
+            "name": "SetRightFootLocation",
+            "inputs": [
+              {
+                "name": "NewRightFootLocation",
+                "type": "Vector"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "Return",
+                "type": "Boolean"
+              }
+            ],
+            "producer": "CORE06"
+          }
+        ]
+      }
+    ],
+    "anim_hooks": [
+      {
+        "id": "anim.slot.traversal_fullbody",
+        "kind": "montage_slot",
+        "name": "DefaultGroup.FullBody",
+        "owner_module": "CORE04",
+        "insertion_order": "after_host_locomotion_and_upperbody_before_climb_ik",
+        "root_motion_mode": "RootMotionFromMontagesOnly",
+        "hook": "HOOK:TraversalFullBodySlot"
+      },
+      {
+        "id": "anim.state.climb",
+        "kind": "state_machine",
+        "name": "Climb",
+        "owner_module": "CORE05",
+        "insertion_order": "cached_pose_feeds_main_states",
+        "hook": "HOOK:ClimbStateMachine"
+      },
+      {
+        "id": "anim.layer.climb_ik",
+        "kind": "self_anim_layer",
+        "name": "Climb_IK",
+        "owner_module": "CORE06",
+        "insertion_order": "after_fullbody_slot_and_optional_runtime_copy_before_finalcache",
+        "hook": "HOOK:PostTraversalMontageBeforeFinalCache",
+        "pose_input": "InPose",
+        "branches": [
+          "right_hand",
+          "left_hand",
+          "right_foot",
+          "left_foot"
+        ]
+      },
+      {
+        "id": "anim.layer.copy_ik_bones",
+        "kind": "self_anim_layer",
+        "name": "CopyToIKBones",
+        "owner_module": "CORE06",
+        "insertion_order": "between_fullbody_slot_and_climb_ik",
+        "hook": "HOOK:CopyIKBones",
+        "pose_input": "InPose_0",
+        "condition": "IK_REFERENCE_MODE=runtime_copy"
+      },
+      {
+        "id": "anim.rig.grounded",
+        "kind": "control_rig",
+        "name": "Template foot IK Control Rig",
+        "owner_module": "CORE05",
+        "insertion_order": "after_finalcache_on_grounded_freeroam_true_branch",
+        "hook": "HOOK:GroundControlRig"
+      }
+    ],
+    "input_contexts": [
+      {
+        "id": "imc.template",
+        "asset": "/Game/ThirdPerson/Input/IMC_Default",
+        "owner_module": "CORE01",
+        "priority": 0,
+        "actions": [
+          "IA_Move",
+          "IA_Look",
+          "IA_Jump"
+        ],
+        "mapping_source": "Preserve the active Third Person template context"
+      },
+      {
+        "id": "imc.traversal",
+        "asset": "/Game/TraversalSystem/Input/IMC_Traversal",
+        "owner_module": "CORE08",
+        "priority": 10,
+        "actions": [
+          "IA_DropFromClimb"
+        ],
+        "mapping": [
+          {
+            "key": "C",
+            "action": "IA_DropFromClimb",
+            "value_type": "Boolean",
+            "modifiers": [],
+            "triggers": [],
+            "event": "Started"
+          }
+        ]
+      }
+    ],
+    "gameplay_tags": [
+      {
+        "tag": "Traversal.State.FreeRoam",
+        "owner_module": "CORE01",
+        "row": "NewRow",
+        "meaning": "Host locomotion owns movement and collision."
+      },
+      {
+        "tag": "Traversal.State.ReadyToClimb",
+        "owner_module": "CORE01",
+        "row": "NewRow_0",
+        "meaning": "Grab or hop montage owns the body and motion."
+      },
+      {
+        "tag": "Traversal.State.Climb",
+        "owner_module": "CORE01",
+        "row": "NewRow_1",
+        "meaning": "Anchored pose and traversal-owned lateral movement."
+      },
+      {
+        "tag": "Traversal.State.Mantle",
+        "owner_module": "CORE01",
+        "row": "NewRow_2",
+        "meaning": "Mantle or climb-up montage owns movement."
+      },
+      {
+        "tag": "Traversal.State.Vault",
+        "owner_module": "CORE01",
+        "row": "NewRow_3",
+        "meaning": "Vault montage owns movement."
+      },
+      {
+        "tag": "Traversal.Action.NoAction",
+        "owner_module": "CORE01",
+        "row": "NewRow_4",
+        "meaning": "Exact action dispatch key for NoAction"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb",
+        "owner_module": "CORE01",
+        "row": "NewRow_5",
+        "meaning": "Exact action dispatch key for BracedClimb"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.FallingClimb",
+        "owner_module": "CORE01",
+        "row": "NewRow_6",
+        "meaning": "Exact action dispatch key for BracedClimb.FallingClimb"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.ClimbUp",
+        "owner_module": "CORE01",
+        "row": "NewRow_7",
+        "meaning": "Exact action dispatch key for BracedClimb.ClimbUp"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.HopUp",
+        "owner_module": "CORE01",
+        "row": "NewRow_8",
+        "meaning": "Exact action dispatch key for BracedClimb.HopUp"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.HopLeft",
+        "owner_module": "CORE01",
+        "row": "NewRow_9",
+        "meaning": "Exact action dispatch key for BracedClimb.HopLeft"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.HopRight",
+        "owner_module": "CORE01",
+        "row": "NewRow_10",
+        "meaning": "Exact action dispatch key for BracedClimb.HopRight"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.HopLeftUp",
+        "owner_module": "CORE01",
+        "row": "NewRow_11",
+        "meaning": "Exact action dispatch key for BracedClimb.HopLeftUp"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.HopRightUp",
+        "owner_module": "CORE01",
+        "row": "NewRow_12",
+        "meaning": "Exact action dispatch key for BracedClimb.HopRightUp"
+      },
+      {
+        "tag": "Traversal.Action.BracedClimb.HopDown",
+        "owner_module": "CORE01",
+        "row": "NewRow_13",
+        "meaning": "Exact action dispatch key for BracedClimb.HopDown"
+      },
+      {
+        "tag": "Traversal.Action.FreeHang",
+        "owner_module": "CORE01",
+        "row": "NewRow_14",
+        "meaning": "Exact action dispatch key for FreeHang"
+      },
+      {
+        "tag": "Traversal.Action.FreeHang.FallingClimb",
+        "owner_module": "CORE01",
+        "row": "NewRow_15",
+        "meaning": "Exact action dispatch key for FreeHang.FallingClimb"
+      },
+      {
+        "tag": "Traversal.Action.FreeHang.ClimbUp",
+        "owner_module": "CORE01",
+        "row": "NewRow_16",
+        "meaning": "Exact action dispatch key for FreeHang.ClimbUp"
+      },
+      {
+        "tag": "Traversal.Action.FreeHang.HopLeft",
+        "owner_module": "CORE01",
+        "row": "NewRow_17",
+        "meaning": "Exact action dispatch key for FreeHang.HopLeft"
+      },
+      {
+        "tag": "Traversal.Action.FreeHang.HopRight",
+        "owner_module": "CORE01",
+        "row": "NewRow_18",
+        "meaning": "Exact action dispatch key for FreeHang.HopRight"
+      },
+      {
+        "tag": "Traversal.Action.FreeHang.HopDown",
+        "owner_module": "CORE01",
+        "row": "NewRow_19",
+        "meaning": "Exact action dispatch key for FreeHang.HopDown"
+      },
+      {
+        "tag": "Traversal.Action.CornerMove",
+        "owner_module": "CORE01",
+        "row": "NewRow_20",
+        "meaning": "Exact action dispatch key for CornerMove"
+      },
+      {
+        "tag": "Traversal.Action.Mantle",
+        "owner_module": "CORE01",
+        "row": "NewRow_21",
+        "meaning": "Exact action dispatch key for Mantle"
+      },
+      {
+        "tag": "Traversal.Action.Vault",
+        "owner_module": "CORE01",
+        "row": "NewRow_22",
+        "meaning": "Exact action dispatch key for Vault"
+      },
+      {
+        "tag": "Traversal.Direction.NoDirection",
+        "owner_module": "CORE01",
+        "row": "NewRow_23",
+        "meaning": "Exact Direction value NoDirection"
+      },
+      {
+        "tag": "Traversal.Direction.Left",
+        "owner_module": "CORE01",
+        "row": "NewRow_24",
+        "meaning": "Exact Direction value Left"
+      },
+      {
+        "tag": "Traversal.Direction.Right",
+        "owner_module": "CORE01",
+        "row": "NewRow_25",
+        "meaning": "Exact Direction value Right"
+      },
+      {
+        "tag": "Traversal.Direction.Forward",
+        "owner_module": "CORE01",
+        "row": "NewRow_26",
+        "meaning": "Exact Direction value Forward"
+      },
+      {
+        "tag": "Traversal.Direction.Backward",
+        "owner_module": "CORE01",
+        "row": "NewRow_27",
+        "meaning": "Exact Direction value Backward"
+      },
+      {
+        "tag": "Traversal.Direction.ForwardLeft",
+        "owner_module": "CORE01",
+        "row": "NewRow_28",
+        "meaning": "Exact Direction value ForwardLeft"
+      },
+      {
+        "tag": "Traversal.Direction.ForwardRight",
+        "owner_module": "CORE01",
+        "row": "NewRow_29",
+        "meaning": "Exact Direction value ForwardRight"
+      },
+      {
+        "tag": "Traversal.Direction.BackwardLeft",
+        "owner_module": "CORE01",
+        "row": "NewRow_30",
+        "meaning": "Exact Direction value BackwardLeft"
+      },
+      {
+        "tag": "Traversal.Direction.BackwardRight",
+        "owner_module": "CORE01",
+        "row": "NewRow_31",
+        "meaning": "Exact Direction value BackwardRight"
+      },
+      {
+        "tag": "Traversal.ClimbStyle.BracedClimb",
+        "owner_module": "CORE01",
+        "row": "NewRow_32",
+        "meaning": "Exact ClimbStyle value BracedClimb"
+      },
+      {
+        "tag": "Traversal.ClimbStyle.FreeHang",
+        "owner_module": "CORE01",
+        "row": "NewRow_33",
+        "meaning": "Exact ClimbStyle value FreeHang"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "HOOK:InitializeTraversal",
+        "producer": "CORE02",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "InitializeReferences(CharacterReference: Character, MotionWarpingComponent: Motion Warping Component, CameraComponent: Camera Component) -> void",
+        "default_fallback": "Default Character BeginPlay before input, after Anim Instance is available."
+      },
+      {
+        "id": "HOOK:PreTraversalAttempt",
+        "producer": "CORE07",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "CanStartTraversal() -> Boolean",
+        "default_fallback": "true"
+      },
+      {
+        "id": "HOOK:TraversalQueries",
+        "producer": "CORE03",
+        "consumers": [
+          "CORE04",
+          "CORE07"
+        ],
+        "signature": "DetectWall, GridScanForHitResults, MeasureWall and ResetTraversalResults; shared hit/dimension fields",
+        "default_fallback": "Use CORE03 synchronous Visibility queries."
+      },
+      {
+        "id": "HOOK:PlayTraversalAction",
+        "producer": "CORE04",
+        "consumers": [
+          "CORE07",
+          "CORE08"
+        ],
+        "signature": "SetTraversalAction(NewTraversalAction: Gameplay Tag) -> void",
+        "default_fallback": "Set NoAction for a clean reset; no montage if idle."
+      },
+      {
+        "id": "HOOK:TraversalFullBodySlot",
+        "producer": "CORE04",
+        "consumers": [
+          "CORE05",
+          "CORE06",
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "DefaultGroup.FullBody; local pose in/out",
+        "default_fallback": "Pass incoming pose when no montage plays."
+      },
+      {
+        "id": "HOOK:ClimbStateMachine",
+        "producer": "CORE05",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "Cached local pose Climb; keyed by exact traversal direction and style tags",
+        "default_fallback": "On unbound host install the core state machine and cache."
+      },
+      {
+        "id": "HOOK:GroundControlRig",
+        "producer": "CORE05",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "Control Rig pose branch gated by FreeRoam AND NOT IsFalling",
+        "default_fallback": "Pass the cached pose when disabled."
+      },
+      {
+        "id": "HOOK:PostTraversalMontageBeforeFinalCache",
+        "producer": "CORE05",
+        "consumers": [
+          "CORE06",
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "Slot output local pose -> Climb_IK(InPose) -> FinalCache",
+        "default_fallback": "Directly cache the slot output until the layer is installed."
+      },
+      {
+        "id": "HOOK:CopyIKBones",
+        "producer": "CORE06",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "CopyToIKBones(InPose_0: Pose) -> Pose",
+        "default_fallback": "Use baked sequences and bypass the copy layer."
+      },
+      {
+        "id": "HOOK:ClimbIKLegPoses",
+        "producer": "CORE06",
+        "consumers": [
+          "CORE08"
+        ],
+        "signature": "Local pose outputs for right/left thigh branch inputs 2/3",
+        "default_fallback": "Gate each branch by exact foot curve plus BracedClimb."
+      },
+      {
+        "id": "HOOK:AdjustIKNotifyEnd",
+        "producer": "CORE04",
+        "consumers": [
+          "CORE06",
+          "CORE08"
+        ],
+        "signature": "AN_AdjustIK.ReceivedNotifyEnd(MeshComp, Animation, EventReference) -> Boolean; instance Left: Boolean",
+        "default_fallback": "Shell returns false until CORE06 wires one hand and one leg update."
+      },
+      {
+        "id": "HOOK:ClimbMovementIK",
+        "producer": "CORE06",
+        "consumers": [
+          "CORE07",
+          "CORE08"
+        ],
+        "signature": "ClimbMovementIK() -> void",
+        "default_fallback": "Update only in exact Climb."
+      },
+      {
+        "id": "HOOK:TraversalTickAfterExistingFirstSequenceBranch",
+        "producer": "CORE07",
+        "consumers": [
+          "CORE08"
+        ],
+        "signature": "TickGraph.Sequence.Then 1 -> ClimbMovementIK.Execute",
+        "default_fallback": "Run the supplied climb solver after the ground/automatic probe stage."
+      },
+      {
+        "id": "HOOK:HopCandidateScanned",
+        "producer": "CORE07",
+        "consumers": [
+          "CORE08"
+        ],
+        "signature": "FindHopLocation.Then; WallTopResult Hit Result",
+        "default_fallback": "On miss retain the current ledge and dispatch no action."
+      },
+      {
+        "id": "HOOK:RouteTraversalAction",
+        "producer": "CORE07",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "TriggerTraversalAction(JumpAction: Boolean) -> void",
+        "default_fallback": "IA_Jump.Started on default host; airborne auto-check sends false."
+      },
+      {
+        "id": "HOOK:RouteMovementInput",
+        "producer": "CORE05",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "AddMovementInput(ScaleValue: Float, Front: Boolean); ResetMovement()",
+        "default_fallback": "Template IA_Move sends X/right then Y/front and releases axes."
+      },
+      {
+        "id": "HOOK:RouteDropInput",
+        "producer": "CORE05",
+        "consumers": [
+          "CORE08",
+          "OPT01"
+        ],
+        "signature": "DropFromClimb() -> void",
+        "default_fallback": "IA_DropFromClimb.Started via C on the default host."
+      },
+      {
+        "id": "HOOK:TraversalOwnershipReleased",
+        "producer": "CORE08",
+        "consumers": [
+          "OPT01"
+        ],
+        "signature": "Release traversal movement/collision/rotation lease, state/action and late montage callbacks",
+        "default_fallback": "Use default-character FreeRoam restoration without a third-party owner."
+      }
+    ]
+  },
+  "arbitration": {
+    "owned_character_properties": [
+      "CharacterMovementComponent.MovementMode during active traversal",
+      "CapsuleComponent.CollisionEnabled during active traversal",
+      "Actor location/rotation during shimmy and traversal root motion",
+      "DefaultGroup.FullBody montage and its MotionWarping targets during action"
+    ],
+    "preempts_external_systems": [
+      "locomotion_ground_movement",
+      "locomotion_rotation",
+      "aim_strafe",
+      "ground_foot_ik",
+      "conflicting_fullbody_montage",
+      "weapon_fire"
+    ],
+    "yields_to_external_systems": [
+      "hit_reaction_ragdoll",
+      "death",
+      "host_unpossess"
+    ],
+    "restores_on_exit": [
+      "Default host: supported FreeRoam -> Walking and QueryAndPhysics",
+      "External host: release movement/collision/rotation authority to the host; restore its current valid state",
+      "Reset action to NoAction and clear transient hits on active-action exit. Gate late callbacks from released leases."
+    ],
+    "priority_table": [
+      {
+        "priority": 100,
+        "owner": "host exclusive state",
+        "condition": "death, ragdoll or unpossess",
+        "handoff": "Close permission, cancel or release traversal, then the exclusive host writes movement and collision."
+      },
+      {
+        "priority": 20,
+        "owner": "TraversalComponent",
+        "condition": "ReadyToClimb, Climb, Mantle or Vault",
+        "movement": "Flying",
+        "collision": "NoCollision",
+        "handoff": "The montage or shimmy owns root transform. Ground foot rig is bypassed."
+      },
+      {
+        "priority": 0,
+        "owner": "host locomotion",
+        "condition": "FreeRoam with no exclusive state",
+        "movement": "Host default; Walking on explicit default-host restore",
+        "collision": "Host default; QueryAndPhysics on explicit default-host restore",
+        "handoff": "Process normal locomotion and ground rig. During airborne FreeRoam the automatic probe is permission + drop-gated."
+      }
+    ]
+  },
+  "cross_course_adapter_notes": [
+    "Attach TraversalComponent to the host ACharacter and initialize through HOOK:InitializeTraversal. Implement I_Traversal_ABP on the pose-evaluating instance or forward each message to it.",
+    "For ALS or a similar Locomotion Core, keep the host input context at priority 0, use a traversal context at 10 and have one dispatcher per logical action. Preserve host grounding and look bindings.",
+    "Mount DefaultGroup.FullBody downstream of the external locomotion and upper-body layers. Insert Climb_IK before FinalCache and gate host foot IK to grounded FreeRoam.",
+    "Suspend host movement/rotation and competing montage writers while traversal owns the body. Honor exclusive host priority via HOOK:PreTraversalAttempt and release through HOOK:TraversalOwnershipReleased.",
+    "NewRow_22 originally held literal Traversal.Action.Vaule. The final episode 100 registration and switch case use Traversal.Action.Vault. Traversal.State.Vault is the separate movement state. Migrate any persisted historical references before compiling."
+  ]
+}

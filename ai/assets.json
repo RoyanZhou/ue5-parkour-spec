@@ -1,0 +1,2292 @@
+{
+  "schema_version": "2.0",
+  "assets": [
+    {
+      "id": "core.anim.braced_climb_up",
+      "name": "RA_Braced_ClimbUp",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_ClimbUp",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Braced climb-up from hang onto the top. The montage requires motion warping and has no side-adjust notify."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.braced_falling_climb",
+      "name": "RA_Braced_FallingClimb",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_FallingClimb",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Catch the ledge from falling with braced hand and foot contact. Preserve catch and brace phase timings."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.braced_hop_down",
+      "name": "RA_Braced_HopDown",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_HopDown",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Move down to a new ledge while staying compatible with bilateral braced IK."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.braced_hop_left",
+      "name": "RA_Braced_HopLeft",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_HopLeft",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Lead toward the left braced target. Reuse for the left-up montage and fit different warp placement."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.braced_hop_right",
+      "name": "RA_Braced_HopRight",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_HopRight",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Lead toward the right braced target. Reuse for the right-up montage and fit different warp placement."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.braced_hop_up",
+      "name": "RA_Braced_HopUp",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_HopUp",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Hop up to a higher ledge. Preserve the paired hand release and feet replant phases."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.braced_idle",
+      "name": "RA_Braced_Idle",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_Idle",
+      "source": "Prepared from Mixamo upstream and migrated in ep053. Ep068 ClimbIdle copy source.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "loop": true,
+        "loop_scope": "AnimGraph Sequence Player",
+        "requirement": "A stationary loop with hands held at the ledge. Fit hands and braced feet to a vertical supporting wall.",
+        "enable_root_motion": true
+      },
+      "used_by": [
+        "CORE04",
+        "CORE05",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.anim.braced_jump_to_climb",
+      "name": "RA_Braced_JumpToClimb",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_JumpToClimb",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Jump toward the ledge and acquire both hand and foot contacts at the matching IK curves."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.anim.braced_move_left",
+      "name": "RA_Braced_MoveLeft",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_MoveLeft",
+      "source": "Prepared from Mixamo upstream and migrated in ep053. Ep068 movement state sequence player.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "loop": true,
+        "loop_scope": "AnimGraph Sequence Player",
+        "requirement": "A leftward shimmy cycle with a continuous hand contact cadence. Fit hands and braced feet to a vertical supporting wall.",
+        "enable_root_motion": true
+      },
+      "used_by": [
+        "CORE04",
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.anim.braced_move_right",
+      "name": "RA_Braced_MoveRight",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Braced/RA_Braced_MoveRight",
+      "source": "Prepared from Mixamo upstream and migrated in ep053. Ep068 movement state sequence player.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "loop": true,
+        "loop_scope": "AnimGraph Sequence Player",
+        "requirement": "A rightward shimmy cycle with a continuous hand contact cadence. Fit hands and braced feet to a vertical supporting wall.",
+        "enable_root_motion": true
+      },
+      "used_by": [
+        "CORE04",
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_climb_up",
+      "name": "RA_FreeHang_ClimbUp",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_ClimbUp",
+      "source": "Existing course retarget output migrated in episode 053. Selected in the montage segment panel at 085 04:10.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "root_bone": "${BONE_ROOT}",
+        "additive_type": "No additive",
+        "loop": false,
+        "requirement": "Start in a free hang and bring the root and feet onto the upper surface through a continuous pull-over. Align the TopResultWarp window to the root transfer."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_falling_climb",
+      "name": "RA_FreeHang_FallingClimb",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_FallingClimb",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Catch a ledge from falling with unbraced legs. Preserve both hand reacquisition points."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_hop_down",
+      "name": "RA_FreeHang_HopDown",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_HopDown",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Drop onto the lower free-hang hand target. Preserve the paired hand reacquisition phase."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_hop_left",
+      "name": "RA_FreeHang_HopLeft",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_HopLeft",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Left hand moves first, followed by right. Preserve both distinct low-hand-IK intervals."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_hop_right",
+      "name": "RA_FreeHang_HopRight",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_HopRight",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Right hand moves first, followed by left. Preserve both distinct low-hand-IK intervals."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_idle",
+      "name": "RA_FreeHang_Idle",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_Idle",
+      "source": "Prepared from Mixamo upstream and migrated in ep053. Ep068 ClimbIdle copy source.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "loop": true,
+        "loop_scope": "AnimGraph Sequence Player",
+        "requirement": "A stationary loop with hands held at the ledge. Fit hands to the ledge and keep the body in a free-hang pose.",
+        "enable_root_motion": true
+      },
+      "used_by": [
+        "CORE04",
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_jump_to_climb",
+      "name": "RA_FreeHang_JumpToClimb",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_JumpToClimb",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 102. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Jump to an unbraced ledge and acquire both hands. Preserve the top-warp and balance phases."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_move_left",
+      "name": "RA_FreeHang_MoveLeft",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_MoveLeft",
+      "source": "Prepared from Mixamo upstream and migrated in ep053. Ep068 movement state sequence player.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "loop": true,
+        "loop_scope": "AnimGraph Sequence Player",
+        "requirement": "A leftward shimmy cycle with a continuous hand contact cadence. Fit hands to the ledge and keep the body in a free-hang pose.",
+        "enable_root_motion": true
+      },
+      "used_by": [
+        "CORE04",
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.anim.free_hang_move_right",
+      "name": "RA_FreeHang_MoveRight",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/FreeHang/RA_FreeHang_MoveRight",
+      "source": "Prepared from Mixamo upstream and migrated in ep053. Ep068 movement state sequence player.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "loop": true,
+        "loop_scope": "AnimGraph Sequence Player",
+        "requirement": "A rightward shimmy cycle with a continuous hand contact cadence. Fit hands to the ledge and keep the body in a free-hang pose.",
+        "enable_root_motion": true
+      },
+      "used_by": [
+        "CORE04",
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.anim.mantle",
+      "name": "RA_Mantle",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Mantle/RA_Mantle",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 097. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Root-motion ascent to a stable standing pose on top. Fit launch/contact and vertical clearance. Retain a clean single-segment trim."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.anim.vault",
+      "name": "RA_Vault",
+      "category": "anim_sequence",
+      "ue_path": "${ANIM_ROOT}/Vault/RA_Vault",
+      "source": "Previously retargeted course Mixamo-derived sequence. Read in montage editor in 099. Package path agrees with upstream migration catalog.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "enable_root_motion": true,
+        "loop": false,
+        "additive_type": "No additive",
+        "requirement": "Root-motion vault from the near edge over the top to a supported far-side landing. Preserve the three spatial phases for motion warping."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_climb_up",
+      "name": "DA_Braced_ClimbUp",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_ClimbUp",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.ClimbUp, binding AM_Braced_ClimbUp and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_falling_climb",
+      "name": "DA_Braced_FallingClimb",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_FallingClimb",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.FallingClimb, binding AM_Braced_FallingClimb and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_hop_down",
+      "name": "DA_Braced_HopDown",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_HopDown",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.HopDown, binding AM_BracedClimb_Hop_Down and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_hop_left",
+      "name": "DA_Braced_HopLeft",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_HopLeft",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.HopLeft, binding AM_BracedClimb_Hop_Left and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_hop_left_up",
+      "name": "DA_Braced_HopLeftUp",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_HopLeftUp",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.HopLeftUp, binding AM_BracedClimb_Hop_LeftUp and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_hop_right",
+      "name": "DA_Braced_HopRight",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_HopRight",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.HopRight, binding AM_BracedClimb_Hop_Right and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_hop_right_up",
+      "name": "DA_Braced_HopRightUp",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_HopRightUp",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.HopRightUp, binding AM_BracedClimb_Hop_RightUp and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_hop_up",
+      "name": "DA_Braced_HopUp",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_HopUp",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb.HopUp, binding AM_BracedClimb_Hop_Up and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.braced_jump_to_climb",
+      "name": "DA_Braced_JumpToClimb",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Braced_JumpToClimb",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.BracedClimb, binding AM_Braced_JumpToClimb and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.free_hang_climb_up",
+      "name": "DA_FreeHang_ClimbUp",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_FreeHang_ClimbUp",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.FreeHang.ClimbUp, binding AM_Freehang_ClimbUp and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.free_hang_falling_climb",
+      "name": "DA_FreeHang_FallingClimb",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_FreeHang_FallingClimb",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.FreeHang.FallingClimb, binding AM_Freehang_FallingClimb and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.free_hang_hop_down",
+      "name": "DA_FreeHang_HopDown",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_FreeHang_HopDown",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.FreeHang.HopDown, binding AM_FreeHang_HopDown and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.free_hang_hop_left",
+      "name": "DA_FreeHang_HopLeft",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_FreeHang_HopLeft",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.FreeHang.HopLeft, binding AM_FreeHang_Hop_Left and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.free_hang_hop_right",
+      "name": "DA_FreeHang_HopRight",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_FreeHang_HopRight",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.FreeHang.HopRight, binding AM_FreeHang_Hop_Right and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.free_hang_jump_to_climb",
+      "name": "DA_FreeHang_JumpToClimb",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_FreeHang_JumpToClimb",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.FreeHang, binding AM_FreeHang_JumpToClimb and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.mantle",
+      "name": "DA_Mantle",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Mantle",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.Mantle, binding AM_Mantle and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.traversal_action_data",
+      "name": "TraversalActionData",
+      "category": "primary_data_asset_blueprint",
+      "ue_path": "/Game/TraversalSystem/DataAssets/TraversalActionData",
+      "source": "Authored in ep055.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Provide the Anim Montage reference, state tags and three X/Z offset pairs declared by the class."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.data.vault",
+      "name": "DA_Vault",
+      "category": "data_asset",
+      "ue_path": "/Game/TraversalSystem/DataAssets/DA_Vault",
+      "source": "Author in CORE04",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Instance of TraversalActionData for Traversal.Action.Vault, binding AM_Vault and the CORE04 state and offset row."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.input.ia_drop_from_climb",
+      "name": "IA_DropFromClimb",
+      "category": "input_action",
+      "ue_path": "/Game/TraversalSystem/Input/IA_DropFromClimb",
+      "source": "Author in CORE08 (Enhanced Input adapter for episode 079)",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Digital Boolean action. Started delegates to DropFromClimb once."
+      },
+      "used_by": [
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.input.imc_traversal",
+      "name": "IMC_Traversal",
+      "category": "input_mapping_context",
+      "ue_path": "/Game/TraversalSystem/Input/IMC_Traversal",
+      "source": "Author in CORE08 (composable binding for episode 079)",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Separate context at priority 10. C maps to IA_DropFromClimb with no modifiers or triggers on the mapping."
+      },
+      "used_by": [
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_hop_down",
+      "name": "AM_BracedClimb_Hop_Down",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_BracedClimb_Hop_Down",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_BracedClimb_Hop_Down."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_hop_left",
+      "name": "AM_BracedClimb_Hop_Left",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_BracedClimb_Hop_Left",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_BracedClimb_Hop_Left."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_hop_left_up",
+      "name": "AM_BracedClimb_Hop_LeftUp",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_BracedClimb_Hop_LeftUp",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_BracedClimb_Hop_LeftUp."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_hop_right",
+      "name": "AM_BracedClimb_Hop_Right",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_BracedClimb_Hop_Right",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_BracedClimb_Hop_Right."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_hop_right_up",
+      "name": "AM_BracedClimb_Hop_RightUp",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_BracedClimb_Hop_RightUp",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_BracedClimb_Hop_RightUp."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_hop_up",
+      "name": "AM_BracedClimb_Hop_Up",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_BracedClimb_Hop_Up",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_BracedClimb_Hop_Up."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_climb_up",
+      "name": "AM_Braced_ClimbUp",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Braced_ClimbUp",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Braced_ClimbUp."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.montage.braced_falling_climb",
+      "name": "AM_Braced_FallingClimb",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Braced_FallingClimb",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Braced_FallingClimb."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.braced_jump_to_climb",
+      "name": "AM_Braced_JumpToClimb",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Braced_JumpToClimb",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Braced_JumpToClimb."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.free_hang_hop_down",
+      "name": "AM_FreeHang_HopDown",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_FreeHang_HopDown",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_FreeHang_HopDown."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.free_hang_hop_left",
+      "name": "AM_FreeHang_Hop_Left",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_FreeHang_Hop_Left",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_FreeHang_Hop_Left."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.free_hang_hop_right",
+      "name": "AM_FreeHang_Hop_Right",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_FreeHang_Hop_Right",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_FreeHang_Hop_Right."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.free_hang_jump_to_climb",
+      "name": "AM_FreeHang_JumpToClimb",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_FreeHang_JumpToClimb",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_FreeHang_JumpToClimb."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.freehang_climb_up",
+      "name": "AM_Freehang_ClimbUp",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Freehang_ClimbUp",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Freehang_ClimbUp."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.montage.freehang_falling_climb",
+      "name": "AM_Freehang_FallingClimb",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Freehang_FallingClimb",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Freehang_FallingClimb."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.montage.mantle",
+      "name": "AM_Mantle",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Mantle",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Mantle."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.montage.vault",
+      "name": "AM_Vault",
+      "category": "anim_montage",
+      "ue_path": "${MONTAGE_ROOT}/AM_Vault",
+      "source": "Author in CORE04 from the accepted traversal clips",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${SKELETON}",
+        "slot": "DefaultGroup.FullBody",
+        "loop": false,
+        "enable_root_motion": true,
+        "requirement": "Preserve segment, playback rate, curves and all warp and IK windows specified for AM_Vault."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.notify.adjust_ik",
+      "name": "AN_AdjustIK",
+      "category": "anim_notify_state",
+      "ue_path": "/Game/TraversalSystem/AnimNotifies/AN_AdjustIK",
+      "source": "Upstream AnimNotifyState Blueprint. Changed in 102.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Expose an instance-editable Left boolean. At Notify End resolve the owner's TraversalComponent and call one hand update and one leg update for that side."
+      },
+      "used_by": [
+        "CORE04",
+        "CORE06"
+      ]
+    },
+    {
+      "id": "core.prep.fk_control_rig",
+      "name": "FKControlRig",
+      "category": "editor_generated_control_rig",
+      "ue_path": null,
+      "source": "Ep 029 | Edit in Sequencer with FK Control Rig",
+      "optional": false,
+      "replacement_contract": "Generate bone-aligned controls with a linked bake back into the original AnimSequence. Use the clip's full generated key range.",
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.mixamo_converter",
+      "name": "Animation: Mixamo Converter",
+      "category": "blender_addon",
+      "ue_path": null,
+      "source": "Ep 022 | enziop/mixamo_converter | GitHub Download ZIP",
+      "optional": false,
+      "replacement_contract": "Offline batch conversion must emit consistent source mesh and per-clip FBX skeletons with a single root above Hips and animated root displacement on moving clips.",
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_climb_up",
+      "name": "BracedClimbUp",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedClimbUp",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Climb from the ledge hold to above the lip and finish supported on the upper surface. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_falling_climb",
+      "name": "BracedFallingClimb",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedFallingClimb",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Acquire the ledge from a falling trajectory and finish in the matching hang. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_hop_down",
+      "name": "BracedHopDown",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedHopDown",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from a ledge hold to a lower ledge and finish in the matching lower hang. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_hop_left",
+      "name": "BraceHopLeft",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BraceHopLeft",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from one hold to the next to the left and preserve the leftward root travel. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_hop_right",
+      "name": "BracedHopRight",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedHopRight",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from one hold to the next to the right and preserve the rightward root travel. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_hop_up",
+      "name": "BracedHopUp",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedHopUp",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from one hold to a higher hold and preserve the upward root travel. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_idle",
+      "name": "BracedIdle",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedIdle",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Cycle continuously at the ledge with a stable hand grip. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_jump_to_climb",
+      "name": "BracedJumpToClimb",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedJumpToClimb",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Start grounded, reach the ledge with root motion, and finish in the matching hang before montage blend-out. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_move_left",
+      "name": "BracedMoveLeft",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedMoveLeft",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Shimmy to the left with the matching hand cadence. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.braced_move_right",
+      "name": "BracedMoveRight",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Braced/BracedMoveRight",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Shimmy to the right with the matching hand cadence. Preserve feet and hands contact in the braced pose. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_climb_up",
+      "name": "FreeHangClimbUp",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangClimbUp",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Climb from the ledge hold to above the lip and finish supported on the upper surface. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_falling_climb",
+      "name": "FreeHangFallingClimb",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangFallingClimb",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Acquire the ledge from a falling trajectory and finish in the matching hang. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_hop_down",
+      "name": "FreeHangHopDown",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangHopDown",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from a ledge hold to a lower ledge and finish in the matching lower hang. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_hop_left",
+      "name": "FreeHangHopLeft",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangHopLeft",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from one hold to the next to the left and preserve the leftward root travel. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_hop_right",
+      "name": "FreeHangHopRight",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangHopRight",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from one hold to the next to the right and preserve the rightward root travel. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_idle",
+      "name": "FreeHangIdle",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangIdle",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Cycle continuously at the ledge with a stable hand grip. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_jump_to_climb",
+      "name": "FreeHangJumpToClimb",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangJumpToClimb",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Start grounded, reach the ledge with root motion, and finish in the matching hang before montage blend-out. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_move_left",
+      "name": "FreeHangMoveLeft",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangMoveLeft",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Shimmy to the left with the matching hand cadence. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.free_hang_move_right",
+      "name": "FreeHangMoveRight",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/FreeHang/FreeHangMoveRight",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Shimmy to the right with the matching hand cadence. Preserve the hand grip and free-hanging legs. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.mantle",
+      "name": "Mantle",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Mantle/Mantle",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Move from the approach to a supported finish on top of the obstacle. Preserve the entry contact and supported landing. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.source.vault",
+      "name": "Vault",
+      "category": "anim_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoAnimations/Vault/Vault",
+      "source": "Mixamo clip prepared upstream on YBot. Selected by the ep053 Asset Report.",
+      "optional": false,
+      "replacement_contract": {
+        "skeleton": "${RETARGET_SOURCE_SKELETON}",
+        "requirement": "Carry the root across the obstacle and finish on the far side. Preserve the entry contact and supported landing. Use a consistent source skeleton, root track and import scale for retargeting."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.ybot_fbx",
+      "name": "Y Bot.fbx",
+      "category": "fbx_character",
+      "ue_path": null,
+      "source": "Ep 020 | Adobe Mixamo Characters | Y Bot | FBX Binary T-pose",
+      "optional": false,
+      "replacement_contract": "Use one skinned humanoid T-pose as the source for all matching unskinned animation exports. Convert the mesh and clips with the same settings.",
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.ybot_material_body",
+      "name": "Alpha_Body_MAT",
+      "category": "material",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoRetarget/Material/Alpha_Body_MAT",
+      "source": "Ep053 selected Asset Report and destination Content Browser.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Supply a compatible source mesh body preview material."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.ybot_material_joints",
+      "name": "Alpha_Joints_MAT",
+      "category": "material",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoRetarget/Material/Alpha_Joints_MAT",
+      "source": "Ep053 selected Asset Report and destination Content Browser.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Supply a compatible source mesh joints preview material."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.ybot_mesh",
+      "name": "YBot",
+      "category": "skeletal_mesh",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoRetarget/YBot",
+      "source": "Ep053 selected Asset Report and destination Content Browser.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Use the source humanoid T-pose compatible with all converted motion clips."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.ybot_physics",
+      "name": "YBot_PhysicsAsset",
+      "category": "physics_asset",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoRetarget/YBot_PhysicsAsset",
+      "source": "Ep053 selected Asset Report and destination Content Browser.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Regenerate a default physics asset bound to the same YBot source skeleton if preview requires it."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.prep.ybot_skeleton",
+      "name": "YBot_Skeleton",
+      "category": "skeleton",
+      "ue_path": "/Game/TraversalSystem/Animations/MixamoRetarget/YBot_Skeleton",
+      "source": "Ep053 selected Asset Report and destination Content Browser.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Keep one converted shared source skeleton and its root track."
+      },
+      "used_by": [
+        "CORE04"
+      ]
+    },
+    {
+      "id": "core.resource.traversal_tags",
+      "name": "DT_GameplayTags_TraversalSystem",
+      "category": "data_table",
+      "ue_path": "/Game/TraversalSystem/DataTables/DT_GameplayTags_TraversalSystem",
+      "source": "Existing course Gameplay Tag source. Picker tooltip in 083 05:21.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Register the exact Traversal.Action, Traversal.State, Traversal.ClimbStyle, and Traversal.Direction names consumed in extraction.md through the shared gameplay tag source."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.abp_manny",
+      "name": "ABP_Manny",
+      "category": "animation_blueprint",
+      "ue_path": "/Game/Characters/Mannequins/Animations/ABP_Manny",
+      "source": "UE5 Third Person template baseline from U_CORE03.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Keep the template's locomotion and landing/falling states and supply its foot rig. Use the traversal duplicate as the runtime ABP."
+      },
+      "used_by": [
+        "CORE01"
+      ]
+    },
+    {
+      "id": "core.template.ia_jump",
+      "name": "IA_Jump",
+      "category": "input_action",
+      "ue_path": "/Game/ThirdPerson/Input/Actions/IA_Jump",
+      "source": "UE5 Games > Third Person Blueprint template",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Digital Boolean Enhanced Input action with a Started event. The template mapping routes Space Bar. Resolve the equivalent action from the active profile when swapping inputs.",
+        "path_evidence": "inferred"
+      },
+      "used_by": [
+        "CORE05",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.ia_look",
+      "name": "IA_Look",
+      "category": "input_action",
+      "ue_path": "/Game/ThirdPerson/Input/Actions/IA_Look",
+      "source": "UE5 Games > Third Person Blueprint template",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Equivalent Axis2D template action consumed by the preserved Character event graph. Resolve action path from the active template if different.",
+        "path_evidence": "inferred"
+      },
+      "used_by": [
+        "CORE05",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.ia_move",
+      "name": "IA_Move",
+      "category": "input_action",
+      "ue_path": "/Game/ThirdPerson/Input/Actions/IA_Move",
+      "source": "Third Person template, EnhancedInputAction node in ep061 and ep068.",
+      "optional": false,
+      "replacement_contract": {
+        "value_type": "Axis2D",
+        "requirement": "Provide signed lateral X and longitudinal Y values with Triggered and Completed execution."
+      },
+      "used_by": [
+        "CORE05",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.imc_default",
+      "name": "IMC_Default",
+      "category": "input_mapping_context",
+      "ue_path": "/Game/ThirdPerson/Input/IMC_Default",
+      "source": "Third Person template mapping reused upstream in PK_U03. Axis signs demonstrated in ep061.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Bind IA_Move with A=-X, D=+X, S=-Y and W=+Y. Retain the owning project's movement context and Enhanced Input activation."
+      },
+      "used_by": [
+        "CORE05",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.mannequin_skeleton",
+      "name": "SK_Mannequin",
+      "category": "skeleton",
+      "ue_path": "/Game/Characters/Mannequins/Meshes/SK_Mannequin",
+      "source": "UE5 Third Person template. Montage Asset Details in 097, 099 and 102.",
+      "optional": false,
+      "replacement_contract": {
+        "profile_binding": "${SKELETON}",
+        "requirement": "Provide montage and pose compatibility with the profile mesh, a root track, and resolvable FK and IK bones for hands and feet. Include the named full-body montage slot."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE03",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.manny_foot_rig",
+      "name": "Third Person mannequin foot IK Control Rig",
+      "category": "control_rig",
+      "ue_path": "${TEMPLATE_FOOT_CONTROL_RIG}",
+      "source": "Inherited UE5 Third Person AnimGraph Control Rig node, ep059. Exact rig class package is unobserved.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Resolve the rig class from the default mannequin AnimGraph Control Rig Details. Supply a mannequin-compatible Source pose and expose Should Do IKTrace."
+      },
+      "used_by": [
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.template.manny_simple",
+      "name": "SKM_Manny_Simple",
+      "category": "skeletal_mesh",
+      "ue_path": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+      "source": "UE5 Third Person PROFILE_DEFAULT from U_CORE03.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Use the Third Person mannequin mesh bound to the traversal ABP and with the same root and mannequin IK hierarchy."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE03",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.thirdperson_character",
+      "name": "BP_ThirdPersonCharacter",
+      "category": "blueprint",
+      "ue_path": "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter",
+      "source": "UE5 Third Person template derived Blueprint. Editor in 079 and 087.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "An ACharacter with movement, capsule, mesh, MotionWarping and TraversalComponent. Route the drop press to DropFromClimb. Bind the presentation adapter to the owning spring arm."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE02",
+        "CORE05",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.template.thirdperson_map",
+      "name": "ThirdPersonMap",
+      "category": "map",
+      "ue_path": "/Game/ThirdPerson/Maps/ThirdPersonMap",
+      "source": "Course extension of UE5 Third Person Template. PIE in 098, 100, 101, 102.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Supply a walkable floor, low wall with space above, a narrow obstacle with far-side landing, a low blocked hanging volume and an overhang with adjacent ledge hop targets. Shapes must block Visibility."
+      },
+      "used_by": [
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.traversal.anim_interface",
+      "name": "I_Traversal_ABP",
+      "category": "blueprint_interface",
+      "ue_path": "/Game/TraversalSystem/Interfaces/I_Traversal_ABP",
+      "source": "U_CORE03 gameplay tag publishing contract. Ep057 uses its action message.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Expose SetTraversalAction(NewTraversalAction Gameplay Tag) with the existing Boolean output, and preserve the state and style messages."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE02",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.traversal.animation_blueprint",
+      "name": "ABP_Manny_TraversalSystem",
+      "category": "animation_blueprint",
+      "ue_path": "/Game/TraversalSystem/AnimationBlueprints/ABP_Manny_TraversalSystem",
+      "source": "Upstream course Animation Blueprint derived from the Third Person template. Edited in 103.",
+      "optional": false,
+      "replacement_contract": {
+        "profile_binding": "${ABP_ASSET}",
+        "requirement": "Expose the active montage slot, Climb_IK input and downstream FinalCache. Evaluate the optional runtime bone copy between slot and climb solve when the source lacks appropriate baked IK transforms."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE02",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "core.traversal.character_direction_actor",
+      "name": "CharacterDirectionActor",
+      "category": "actor_blueprint",
+      "ue_path": "/Game/TraversalSystem/Actors/CharacterDirectionActor",
+      "source": "Existing course actor created in PK_U03, sampled via Arrow in ep062 and ep065.",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Expose an Arrow whose world transform tracks the course's wall-facing reference above the climbing character."
+      },
+      "used_by": [
+        "CORE02",
+        "CORE05"
+      ]
+    },
+    {
+      "id": "core.traversal.component",
+      "name": "TraversalComponent",
+      "category": "actor_component_blueprint",
+      "ue_path": "/Game/TraversalSystem/Components/TraversalComponent",
+      "source": "075-077 edits and U_CORE03 package path",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Cache Character, Mesh and AnimInstance. Supply ledge HitResult, wall rotation, state/style, math helpers and both foot update entry points."
+      },
+      "used_by": [
+        "CORE01",
+        "CORE02",
+        "CORE03",
+        "CORE04",
+        "CORE05",
+        "CORE06",
+        "CORE07",
+        "CORE08"
+      ]
+    },
+    {
+      "id": "pk.u01.mi_grid_gray",
+      "name": "MI_PrototypeGrid_Gray",
+      "category": "material_instance",
+      "ue_path": "/Game/LevelPrototyping/Materials/MI_PrototypeGrid_Gray",
+      "source": "076 test fixture Details and U_CORE06 package path",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Verification surface with a readable grid or other markings for checking foot contact."
+      },
+      "used_by": [
+        "CORE08"
+      ]
+    },
+    {
+      "id": "pk.u01.sm_cube",
+      "name": "SM_Cube",
+      "category": "static_mesh",
+      "ue_path": "/Game/LevelPrototyping/Meshes/SM_Cube",
+      "source": "076 test fixture Details and U_CORE06 package path",
+      "optional": false,
+      "replacement_contract": {
+        "requirement": "Verification fixture with simple collision blocking Visibility."
+      },
+      "used_by": [
+        "CORE08"
+      ]
+    },
+    {
+      "id": "lyra.sample",
+      "name": "Lyra Starter Game",
+      "category": "project",
+      "ue_path": "/Game",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use a ShooterCore-enabled sample matching the target engine branch, including LyraGame source, native movement tags and ability/input integration."
+      }
+    },
+    {
+      "id": "lyra.gym",
+      "name": "L_ShooterGym",
+      "category": "map",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the Shooter Gym Common Maps entry. Supply the Shooter experience, spawn, walkable ground and test ledges."
+      }
+    },
+    {
+      "id": "lyra.shooter_experience",
+      "name": "B_ShooterGame_Elimination",
+      "category": "experience",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the experience in L_ShooterGym World Settings. It must select the Shooter pawn and grants, input config and relationships."
+      }
+    },
+    {
+      "id": "lyra.bot_spawner",
+      "name": "B_ShooterBotSpawner",
+      "category": "blueprint",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the ShooterCore Lyra Bot Creation Component subclass with Num Bots to Create set to zero for this demo."
+      }
+    },
+    {
+      "id": "lyra.character_default",
+      "name": "Character_Default",
+      "category": "character_blueprint",
+      "ue_path": "/Game/Characters/Character_Default",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the default Lyra Character parent used by the Shooter pawn. Expose the inherited Camera Component and provide Motion Warping and the traversal component."
+      }
+    },
+    {
+      "id": "lyra.shooter_pawn",
+      "name": "B_Hero_ShooterMannequin",
+      "category": "character_blueprint",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the runtime pawn from the Shooter experience. Its inherited Character_Default logic must be the adapted chain, with standard ASC and cosmetic parts."
+      }
+    },
+    {
+      "id": "lyra.cosmetic_selector",
+      "name": "B_PickRandomCharacter",
+      "category": "controller_component_blueprint",
+      "ue_path": "/Game/Characters/Cosmetics/B_PickRandomCharacter",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Select the cosmetic actor class at BeginPlay through Lyra Controller Component Character Parts."
+      }
+    },
+    {
+      "id": "lyra.driving_mesh",
+      "name": "Lyra Shooter pawn driving mannequin mesh",
+      "category": "skeletal_mesh",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "replacement_contract": {
+        "requirement": "Resolve through the runtime Shooter pawn Character Mesh component. Use the Lyra mannequin skeleton, its root, limb chains and animated IK bones. The mesh must drive the traversal Anim Instance and the Lyra cosmetic follow/retarget chain."
+      },
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ]
+    },
+    {
+      "id": "lyra.mannequin_skeleton",
+      "name": "SK_Mannequin",
+      "category": "skeleton",
+      "ue_path": "/Game/Characters/Heroes/Mannequin/Meshes/SK_Mannequin",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the Lyra mannequin skeleton, including compatible root, hand and foot chains and animation curves expected by traversal."
+      }
+    },
+    {
+      "id": "lyra.mannequin_abp",
+      "name": "ABP_Mannequin_Base",
+      "category": "animation_blueprint",
+      "ue_path": "/Game/Characters/Heroes/Mannequin/Animations/ABP_Mannequin_Base",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the driving Lyra Anim Instance base with LocomotionSM, Rotate Root Bone, linked item layers and procedural control branch. Implement I_Traversal_ABP and evaluate DefaultGroup.FullBody before Climb_IK and FinalCache."
+      }
+    },
+    {
+      "id": "lyra.copy_pose",
+      "name": "ABP_Mannequin_CopyPose",
+      "category": "animation_blueprint",
+      "ue_path": "/Game/Characters/Heroes/Mannequin/Animations/ABP_Mannequin_CopyPose",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Provide the source retarget-origin animation class required by the cosmetic actor."
+      }
+    },
+    {
+      "id": "lyra.manny_postprocess",
+      "name": "ABP_Manny_PostProcess",
+      "category": "animation_blueprint",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the skeleton preview mesh's existing post-process Anim Blueprint. Keep the template asset supplying pose correction."
+      }
+    },
+    {
+      "id": "lyra.item_layers",
+      "name": "ABP_ItemAnimLayersBase",
+      "category": "animation_blueprint",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Preserve Lyra's inherited item animation layer functions and unarmed locomotion after equipment removal."
+      }
+    },
+    {
+      "id": "lyra.item_layer_interface",
+      "name": "ALI_ItemAnimLayers",
+      "category": "animation_layer_interface",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the existing ALI Item Anim Layers interface from ABP_Mannequin_Base. Preserve its item layer names and pose signatures."
+      }
+    },
+    {
+      "id": "lyra.metahumanc",
+      "name": "BP_MetaHumanC",
+      "category": "metahuman_cosmetic_blueprint",
+      "ue_path": "unobserved",
+      "source": "Quixel Bridge > My MetaHumans, MetaHumanC, Medium Quality, ep104",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use an imported MetaHuman or compatible Lyra cosmetic actor with a live retarget source class, body part dependencies, skeleton mapping and No Collision in Add Character Part."
+      }
+    },
+    {
+      "id": "lyra.shooter_abilities",
+      "name": "AbilitySet_ShooterHero",
+      "category": "ability_set",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve from GA_DropWeapon Reference Viewer. Grant GA_DropWeapon level 1 by InputTag.Ability.Quickslot.Drop and remove the native hero jump grant."
+      }
+    },
+    {
+      "id": "lyra.shooter_input_data",
+      "name": "InputData_ShooterGame_AddOns",
+      "category": "input_config",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve through the drop tag Reference Viewer. Map IA_DropWeapon to InputTag.Ability.Quickslot.Drop."
+      }
+    },
+    {
+      "id": "lyra.shooter_imc",
+      "name": "IMC_ShooterGame",
+      "category": "input_mapping_context",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the active ShooterCore context. Map U to IA_DropWeapon with empty mapping-level triggers/modifiers."
+      }
+    },
+    {
+      "id": "lyra.move_action",
+      "name": "IA_Move",
+      "category": "input_action",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the native move-tag action. Supply 2D movement where X is lateral and Y is forward."
+      }
+    },
+    {
+      "id": "lyra.jump_action",
+      "name": "IA_Jump",
+      "category": "input_action",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve the Shooter pawn's existing digital jump input. It must deliver Triggered to the Blueprint event after removing the jump grant."
+      }
+    },
+    {
+      "id": "lyra.drop_action",
+      "name": "IA_DropWeapon",
+      "category": "input_action",
+      "ue_path": "/ShooterCore/Input/Actions/IA_DropWeapon",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Provide the existing drop action consumed by both the Shooter input config and the added U mapping."
+      }
+    },
+    {
+      "id": "lyra.emote_action",
+      "name": "IA_Emote",
+      "category": "input_action",
+      "ue_path": "/ShooterCore/Input/Actions/IA_Emote",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the Shooter input action for testing emote activation before and during Flying."
+      }
+    },
+    {
+      "id": "lyra.drop_ability",
+      "name": "GA_DropWeapon",
+      "category": "gameplay_ability",
+      "ue_path": "/ShooterCore/Input/Abilities/GA_DropWeapon",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Drop the currently equipped quickbar item and leave the pawn unarmed. Accept both the existing input trigger and the new gameplay event."
+      }
+    },
+    {
+      "id": "lyra.emote_ability",
+      "name": "GA_Emote",
+      "category": "gameplay_ability",
+      "ue_path": "/ShooterCore/Game/Emote/GA_Emote",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the ability tagged Ability.Type.Action.Emote to verify Falling/Flying activation blocking."
+      }
+    },
+    {
+      "id": "lyra.hero_jump",
+      "name": "GA_Hero_Jump",
+      "category": "gameplay_ability",
+      "ue_path": "/Game/Characters/Heroes/Abilities/GA_Hero_Jump",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Find this class in the Shooter ability set and remove its grant so IA_Jump only routes through traversal."
+      }
+    },
+    {
+      "id": "lyra.shooter_tag_relationships",
+      "name": "TagRelationships_ShooterHero",
+      "category": "tag_relationship_mapping",
+      "ue_path": "/ShooterCore/Game/TagRelationships_ShooterHero",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the relationship mapping referenced by Shooter pawn data. Apply Activation Blocked Tags by Ability Tag, preserving the Drop exception."
+      }
+    },
+    {
+      "id": "lyra.pistol",
+      "name": "B_Pistol",
+      "category": "equipment_actor_blueprint",
+      "ue_path": "unobserved",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use an equippable Shooter quickbar item for manual and auto-drop testing. Resolve the attached weapon class from the active item."
+      }
+    },
+    {
+      "id": "lyra.camera_mode",
+      "name": "CM_ThirdPerson",
+      "category": "camera_mode_blueprint",
+      "ue_path": "/Game/Characters/Cameras/CM_ThirdPerson",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use a Lyra third-person mode consuming the stock external vector offset curve. Provide a persisted Prevent Penetration toggle."
+      }
+    },
+    {
+      "id": "lyra.camera_curve",
+      "name": "ThirdPersonOffsetCurve",
+      "category": "vector_curve",
+      "ue_path": "/Game/Characters/Cameras/ThirdPersonOffsetCurve",
+      "source": "Epic Games Lyra Starter Game, recorded 5.3 sample",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Bind as Target Offset Curve and tune only the three X keys for the desired climb framing."
+      }
+    },
+    {
+      "id": "lyra.traversal_content",
+      "name": "TraversalSystem",
+      "category": "package_tree",
+      "ue_path": "/Game/TraversalSystem",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Copy the existing package subtree and keep all referenced dependencies, including data assets, notifies, animation bindings and component helpers."
+      }
+    },
+    {
+      "id": "lyra.traversal_component",
+      "name": "TraversalComponent",
+      "category": "actor_component_blueprint",
+      "ue_path": "/Game/TraversalSystem/Components/TraversalComponent",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Mount the final CORE TraversalComponent in the Lyra project. Preserve reference initialization, component-owned state, movement and IK endpoints, montage callbacks and recovery. Apply the Lyra policy on its copied graph."
+      }
+    },
+    {
+      "id": "lyra.traversal_interface",
+      "name": "I Traversal ABP",
+      "category": "blueprint_interface",
+      "ue_path": "/Game/TraversalSystem/Interfaces/I_Traversal_ABP",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use the migrated I_Traversal_ABP. Preserve all four Gameplay Tag setters and six limb target setters with their CORE signatures and inherited Boolean returns."
+      }
+    },
+    {
+      "id": "lyra.traversal_tags",
+      "name": "DT_GameplayTags_TraversalSystem",
+      "category": "gameplay_tag_table",
+      "ue_path": "/Game/TraversalSystem/DataTables/DT_GameplayTags_TraversalSystem",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Register the final CORE table with all referenced Traversal.State, Action, ClimbStyle and Direction tags. Preserve exact row metadata and Vault action/state identities."
+      }
+    },
+    {
+      "id": "lyra.braced_sequences",
+      "name": "RetargetedAnimations/Braced",
+      "category": "animation_sequence_collection",
+      "ue_path": "/Game/TraversalSystem/Animations/RetargetedAnimations/Braced",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Keep all ten packages visible in the folder, including ClimbUp, FallingClimb, HopDown/Left/Right/Up, Idle, JumpTo, MoveLeft/Right. Resolve exact package names from montage and climb-state references. Use SK_Mannequin and retain root motion and contact curves."
+      }
+    },
+    {
+      "id": "lyra.freehang_sequences",
+      "name": "RetargetedAnimations/FreeHang",
+      "category": "animation_sequence_collection",
+      "ue_path": "/Game/TraversalSystem/Animations/RetargetedAnimations/FreeHang",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Rebind each free-hang sequence to Lyra SK_Mannequin. Match ledge approach, hang, shimmy, hop and exit constraints from upstream assets."
+      }
+    },
+    {
+      "id": "lyra.mantle_sequence",
+      "name": "RA_Mantle",
+      "category": "animation_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/RetargetedAnimations/Mantle/RA_Mantle",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Match AM_Mantle's segment length, root displacement and warp-contact timing on SK_Mannequin."
+      }
+    },
+    {
+      "id": "lyra.vault_sequence",
+      "name": "RA_Vault",
+      "category": "animation_sequence",
+      "ue_path": "/Game/TraversalSystem/Animations/RetargetedAnimations/Vault/RA_Vault",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Resolve AM_Vault's sequence reference under RetargetedAnimations/Vault. Preserve displacement, rotation and contacts through the obstacle."
+      }
+    },
+    {
+      "id": "lyra.traversal_montages",
+      "name": "TraversalSystem Montages",
+      "category": "animation_montage_collection",
+      "ue_path": "/Game/TraversalSystem/Animations/Montages",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Repair the complete migrated CORE montage set. Resolve source segments on Lyra SK_Mannequin. Preserve section links, root motion, blend, warp target names and notify payloads. Bind DefaultGroup.FullBody consistently across tracks and the Lyra traversal slot."
+      }
+    },
+    {
+      "id": "lyra.braced_climbup_montage",
+      "name": "AM_Braced_ClimbUp",
+      "category": "anim_montage",
+      "ue_path": "/Game/TraversalSystem/Animations/Montages/AM_Braced_ClimbUp",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use RA_Braced_ClimbUp with its original Default section and Motion Warping window. Bind DefaultGroup.FullBody across the migrated track, links and Lyra AnimGraph. The recording used DefaultGroup.DefaultSlot."
+      }
+    },
+    {
+      "id": "lyra.mantle_montage",
+      "name": "AM_Mantle",
+      "category": "anim_montage",
+      "ue_path": "/Game/TraversalSystem/Animations/Montages/AM_Mantle",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Use RA_Mantle on Lyra SK_Mannequin. Preserve Default and End, section links and notify timing. Bind the playback track to DefaultGroup.FullBody."
+      }
+    },
+    {
+      "id": "lyra.freehang_hop_right_montage",
+      "name": "AM_FreeHang_Hop_Right",
+      "category": "anim_montage",
+      "ue_path": "/Game/TraversalSystem/Animations/Montages/AM_FreeHang_Hop_Right",
+      "source": "Course core traversal project copied in ep106",
+      "optional": true,
+      "used_by": [
+        "OPT01"
+      ],
+      "replacement_contract": {
+        "requirement": "Preserve the migrated CORE04 montage's source segment, warp target and notify timings. The recorded montage reports a 1.5 s segment. Bind the Lyra skeleton and FullBody playback track."
+      }
+    }
+  ]
+}
